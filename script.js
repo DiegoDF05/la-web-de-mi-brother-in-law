@@ -59,7 +59,7 @@ if (formulario) {
   }
   const producto = new URLSearchParams(location.search).get("producto");
   if (producto && !mensaje.value) {
-    mensaje.value = "Me interesa: " + producto + ". ";
+    mensaje.value = "Producto: " + producto + ". ";
   }
 
   // Muestra (o borra) el error debajo de un campo
