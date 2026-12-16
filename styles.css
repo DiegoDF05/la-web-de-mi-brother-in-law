@@ -579,7 +579,14 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 
 /* ---------- Colaboradores: otros negocios de la familia (issue #36) ---------- */
 
-/* daniel */
+/* Cuadro de fondo de la sección */
+.marco-colaboradores {
+  background: var(--lona);
+  border-radius: 0.5rem;
+  padding: 2.5rem 1.5rem;
+}
+
+/* Sin media queries: auto-fit pone las tarjetas en fila si caben y una debajo de otra si no */
 .colaboradores {
   list-style: none;
   display: grid;
@@ -587,26 +594,18 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   gap: 2rem;
 }
 
-/* daniel */
-.colaboradores li { 
+/* Tarjeta de cada colaborador */
+.colaboradores li {
   padding: 1.5rem;
   background: var(--blanco);
   border-radius: var(--radio);
 }
 
-/*idea daniel, ejecucuin claude*/
-.marco-colaboradores {
-  background: var(--lona);     /* fondo beige, el color de la lona de los toldos */
-  border-radius: 0.5rem;         /* esquinas redondeadas */
-  padding: 2.5rem 1.5rem;      /* relleno: arriba/abajo 2.5rem, lados 1.5rem */
-}
+.colaboradores h3 { margin-bottom: 0.4rem; }
 
-/* recomendacion de claude */
-.colaboradores h3 { margin-bottom: 0.4rem; } /* claude */
+.colaboradores p { margin-bottom: 1rem; }
 
-.colaboradores p { margin-bottom: 1rem; } /* claude */
-
-.colaboradores a { font-weight: 700; } /* claude  */
+.colaboradores a { font-weight: 700; }
 
 /* ---------- Qué incluye la consulta (issue #35) ---------- */
 .info-presupuesto {
