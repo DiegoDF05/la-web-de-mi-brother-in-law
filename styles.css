@@ -591,6 +591,36 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 
 .pie a { color: var(--blanco); }
 
+/* ---------- Colaboradores: otros negocios de la familia (issue #36) ---------- */
+
+/* Cuadro de fondo de la sección */
+.marco-colaboradores {
+  background: var(--lona);
+  border-radius: 0.5rem;
+  padding: 2.5rem 1.5rem;
+}
+
+/* Sin media queries: auto-fit pone las tarjetas en fila si caben y una debajo de otra si no */
+.colaboradores {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2rem;
+}
+
+/* Tarjeta de cada colaborador */
+.colaboradores li {
+  padding: 1.5rem;
+  background: var(--blanco);
+  border-radius: var(--radio);
+}
+
+.colaboradores h3 { margin-bottom: 0.4rem; }
+
+.colaboradores p { margin-bottom: 1rem; }
+
+.colaboradores a { font-weight: 700; }
+
 /* ---------- Qué incluye la consulta (issue #35) ---------- */
 .info-presupuesto {
   margin-top: 3rem;
