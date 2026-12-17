@@ -174,7 +174,9 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   max-width: 380px;
   aspect-ratio: 4 / 5;
   margin-inline: auto;
-  overflow: hidden;
+  /* clip recorta igual que hidden, pero no convierte la ventana en
+     contenedor de scroll; así view() mide su posición en la página */
+  overflow: clip;
   border: 14px solid var(--blanco);
   outline: 1px solid #cfd5d0;
   border-radius: 4px;
@@ -212,17 +214,25 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   border-bottom: 10px solid var(--tinta);
 }
 
-.control {
-  display: block;
-  max-width: 380px;
-  margin: 1rem auto 0;
-  font-weight: 600;
-  text-align: center;
+/* Persiana que se cierra al hacer scroll (issue #47).
+   Solo se anima si el navegador entiende animation-timeline
+   y la persona no ha pedido reducir el movimiento.
+   Si no, se queda quieta con la altura de .persiana (55%). */
+@keyframes bajar-persiana {
+  from { height: 0%; }    /* abierta del todo */
+  to { height: 100%; }    /* cerrada del todo */
 }
 
-.control input {
-  width: 100%;
-  accent-color: var(--toldo);
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .persiana {
+      animation: bajar-persiana linear both;
+      /* scroll() sigue el scroll de la página: en lo alto está
+         abierta y se cierra en los primeros 250px de scroll */
+      animation-timeline: scroll();
+      animation-range: 0px 250px;
+    }
+  }
 }
 
 /* ---------- Secciones genéricas ---------- */
@@ -289,7 +299,8 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .terraza {
   position: relative;
   height: 320px;
-  overflow: hidden;
+  /* clip en vez de hidden para que view() funcione en el toldo */
+  overflow: clip;
   border-radius: 4px;
   background: linear-gradient(#cfe7f2 0 72%, #c7b79b 72%);
 }
@@ -315,7 +326,6 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   width: 88%;
   height: 0;
   background: #00000030;
-  transition: height 0.9s ease;
 }
 
 .lona {
@@ -326,7 +336,6 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   height: 46%;
   transform: scaleY(0.12);
   transform-origin: top;
-  transition: transform 0.9s ease;
   background: repeating-linear-gradient(90deg, var(--toldo) 0 28px, var(--lona) 28px 56px);
   box-shadow: 0 6px 0 #00000020;
 }
@@ -344,10 +353,34 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   mask: radial-gradient(circle at 14px 0, #000 14px, transparent 15px) 0 0 / 28px 18px repeat-x;
 }
 
-.terraza.extendido .lona { transform: scaleY(1); }
-.terraza.extendido .sombra { height: 28%; }
+/* Toldo que se extiende al entrar en pantalla (issue #47).
+   Mismas condiciones que la persiana: si no hay soporte o se
+   pide reducir el movimiento, se queda recogido. */
+@keyframes extender-lona {
+  from { transform: scaleY(0.12); }
+  to { transform: scaleY(1); }
+}
 
-.franja-toldo .boton { border-color: var(--blanco); }
+@keyframes crecer-sombra {
+  from { height: 0; }
+  to { height: 28%; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lona,
+    .sombra {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      /* view() sigue la posición de la terraza en la pantalla:
+         se extiende mientras entra y queda abierto al llegar al centro */
+      animation-timeline: view();
+      animation-range: cover 0% cover 50%;
+    }
+    .lona { animation-name: extender-lona; }
+    .sombra { animation-name: crecer-sombra; }
+  }
+}
 
 /* ---------- Pasos (sí es una secuencia, por eso van numerados) ---------- */
 .pasos {

@@ -24,26 +24,6 @@ document.querySelectorAll(".anio").forEach(el => {
   el.textContent = new Date().getFullYear();
 });
 
-// ---------- Portada: persiana que sube y baja ----------
-const persiana = document.getElementById("persiana");
-const regulador = document.getElementById("regulador");
-if (persiana && regulador) {
-  regulador.addEventListener("input", () => {
-    persiana.style.height = regulador.value + "%";
-  });
-}
-
-// ---------- Toldo que se extiende ----------
-const botonToldo = document.getElementById("boton-toldo");
-const terraza = document.getElementById("terraza");
-if (botonToldo && terraza) {
-  botonToldo.addEventListener("click", () => {
-    const extendido = terraza.classList.toggle("extendido");
-    botonToldo.setAttribute("aria-pressed", extendido);
-    botonToldo.textContent = extendido ? "Recoger el toldo" : "Extender el toldo";
-  });
-}
-
 // ---------- Formulario de contacto (issue #11) ----------
 const formulario = document.getElementById("formulario");
 if (formulario) {
