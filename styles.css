@@ -219,8 +219,8 @@ h3 { font-size: 1.25rem; font-weight: 700; }
    y la persona no ha pedido reducir el movimiento.
    Si no, se queda quieta con la altura de .persiana (55%). */
 @keyframes bajar-persiana {
-  from { height: 20%; }
-  to { height: 85%; }
+  from { height: 0%; }    /* persiana subida del todo */
+  to { height: 100%; }    /* persiana bajada del todo */
 }
 
 @supports (animation-timeline: view()) {
@@ -228,7 +228,10 @@ h3 { font-size: 1.25rem; font-weight: 700; }
     .persiana {
       animation: bajar-persiana linear both;
       animation-timeline: view();
-      animation-range: cover 30% exit 100%;
+      /* Empieza cuando el borde de arriba de la persiana llega
+         arriba de la pantalla y termina a mitad de su salida,
+         así se ve el recorrido completo en móvil y escritorio */
+      animation-range: exit-crossing 0% exit-crossing 50%;
     }
   }
 }
