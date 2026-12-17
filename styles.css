@@ -174,7 +174,9 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   max-width: 380px;
   aspect-ratio: 4 / 5;
   margin-inline: auto;
-  overflow: hidden;
+  /* clip recorta igual que hidden, pero no convierte la ventana en
+     contenedor de scroll; así view() mide su posición en la página */
+  overflow: clip;
   border: 14px solid var(--blanco);
   outline: 1px solid #cfd5d0;
   border-radius: 4px;
@@ -212,17 +214,23 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   border-bottom: 10px solid var(--tinta);
 }
 
-.control {
-  display: block;
-  max-width: 380px;
-  margin: 1rem auto 0;
-  font-weight: 600;
-  text-align: center;
+/* Persiana que baja al hacer scroll (issue #47).
+   Solo se anima si el navegador entiende animation-timeline
+   y la persona no ha pedido reducir el movimiento.
+   Si no, se queda quieta con la altura de .persiana (55%). */
+@keyframes bajar-persiana {
+  from { height: 20%; }
+  to { height: 85%; }
 }
 
-.control input {
-  width: 100%;
-  accent-color: var(--toldo);
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .persiana {
+      animation: bajar-persiana linear both;
+      animation-timeline: view();
+      animation-range: cover 30% exit 100%;
+    }
+  }
 }
 
 /* ---------- Secciones genéricas ---------- */
@@ -346,8 +354,6 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 
 .terraza.extendido .lona { transform: scaleY(1); }
 .terraza.extendido .sombra { height: 28%; }
-
-.franja-toldo .boton { border-color: var(--blanco); }
 
 /* ---------- Pasos (sí es una secuencia, por eso van numerados) ---------- */
 .pasos {
