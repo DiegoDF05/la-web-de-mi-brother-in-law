@@ -543,6 +543,8 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   padding: 0.2rem 0.6rem;
   border: 2px solid var(--toldo);
   border-radius: var(--radio);
+  background: var(--toldo);
+  color: var(--blanco);
 }
 
 
@@ -552,16 +554,12 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   border-color: var(--tinta);
   background: transparent;
   color: var(--tinta);
+  border-radius: 0;
 }
 
 .estado::before {
-  content: "";
-  display: inline-block;
-  width: 0.6em;
-  height: 0.6em;
+  content: "✓";
   margin-right: 0.4em;
-  border-radius: 50%;
-  background: var(--toldo);
 }
 
 .estado.pedido::before { background: var(--sol); }
