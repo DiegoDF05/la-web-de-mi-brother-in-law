@@ -540,6 +540,18 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   margin-top: 0.35rem;
   font-size: 0.9rem;
   font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid var(--toldo);
+  border-radius: var(--radio);
+}
+
+
+/* "Bajo pedido" va sin relleno, con borde discontinuo y cuadrado */
+.estado.pedido {
+  border-style: dashed;
+  border-color: var(--tinta);
+  background: transparent;
+  color: var(--tinta);
 }
 
 .estado::before {
